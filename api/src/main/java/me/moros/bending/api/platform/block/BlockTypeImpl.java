@@ -22,6 +22,7 @@ package me.moros.bending.api.platform.block;
 import java.util.Optional;
 
 import me.moros.bending.api.platform.item.Item;
+import me.moros.bending.api.platform.sound.Sound;
 import me.moros.bending.api.platform.sound.SoundGroup;
 import me.moros.bending.api.registry.DefaultedRegistry;
 import me.moros.bending.api.registry.Registry;
@@ -80,11 +81,6 @@ record BlockTypeImpl(Key key) implements BlockType {
   @Override
   public String translationKey() {
     return fromVanilla().translationKey();
-  }
-
-  @Override
-  public SoundGroup soundGroup() {
-    return fromVanilla().soundGroup();
   }
 
   @Override

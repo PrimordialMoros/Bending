@@ -38,9 +38,11 @@ import me.moros.bending.api.platform.item.ItemSnapshot;
 import me.moros.bending.api.platform.potion.Potion;
 import me.moros.bending.api.platform.potion.PotionEffect;
 import me.moros.bending.api.platform.potion.PotionEffectTag;
+import me.moros.bending.api.platform.sound.SoundGroup;
 import me.moros.bending.api.platform.world.World;
 import me.moros.bending.api.util.data.DataKey;
 import me.moros.bending.paper.platform.block.BukkitBlockState;
+import me.moros.bending.paper.platform.block.BukkitSoundGroup;
 import me.moros.bending.paper.platform.entity.BukkitEntity;
 import me.moros.bending.paper.platform.entity.BukkitLivingEntity;
 import me.moros.bending.paper.platform.entity.BukkitPlayer;
@@ -242,5 +244,9 @@ public final class PlatformAdapter {
       case SUMMED_MULTIPLICATIVE -> Operation.ADD_SCALAR;
       case MULTIPLICATIVE -> Operation.MULTIPLY_SCALAR_1;
     };
+  }
+
+  public static SoundGroup fromBukkitBlockSoundSet(org.bukkit.SoundGroup blockSoundSet) {
+    return new BukkitSoundGroup(blockSoundSet);
   }
 }

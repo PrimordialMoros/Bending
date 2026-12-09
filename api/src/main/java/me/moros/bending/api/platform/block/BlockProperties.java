@@ -19,7 +19,6 @@
 
 package me.moros.bending.api.platform.block;
 
-import me.moros.bending.api.platform.sound.SoundGroup;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.key.Keyed;
 import net.kyori.adventure.translation.Translatable;
@@ -39,8 +38,6 @@ public interface BlockProperties extends Keyed, Translatable {
 
   double hardness();
 
-  SoundGroup soundGroup();
-
   final class Builder {
     final Key key;
     final String translationKey;
@@ -51,7 +48,6 @@ public interface BlockProperties extends Keyed, Translatable {
     boolean hasGravity;
     boolean isCollidable;
     double hardness;
-    SoundGroup soundGroup;
 
     private Builder(Key key, String translationKey) {
       this.key = key;
@@ -90,11 +86,6 @@ public interface BlockProperties extends Keyed, Translatable {
 
     public Builder hardness(double hardness) {
       this.hardness = hardness;
-      return this;
-    }
-
-    public Builder soundGroup(SoundGroup soundGroup) {
-      this.soundGroup = soundGroup;
       return this;
     }
 

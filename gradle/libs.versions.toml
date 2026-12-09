@@ -11,17 +11,17 @@ cloud-minecraft-modded = "2.1.0"
 bstats = "3.2.1"
 sponge-api = "17.0.0"
 sponge-common = "1.21.10-17.0.1-SNAPSHOT"
-paper-api = "26.3.build.+"
-minecraft = "26.3"
-fabric-loom = "1.18.4"
-fabric-api = "0.165.2+26.3"
+paper-api = "26.4.build.+"
+minecraft = "26.4"
+fabric-loom = "1.19.7"
+fabric-api = "0.169.2+26.4"
 fabric-loader = "0.20.1"
 shadow = "9.6.1"
 flyway = "13.12.1"
 junit = "6.1.3"
 jspecify = "1.0.0"
-moddevgradle = "2.0.148"
-neoform = "26.3-1"
+moddevgradle = "2.0.150"
+neoform = "26.4-1"
 
 [libraries]
 storage = { module = "me.moros:storage", version.ref = "storage" }
@@ -80,8 +80,8 @@ hsql = { module = "org.hsqldb:hsqldb", version = "2.7.4" }
 fabric-minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
 fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
-fabric-placeholder = { module = "eu.pb4:placeholder-api", version = "3.2.0+26.3" }
-fabric-permissions = { module = "me.lucko:fabric-permissions-api", version = "0.7.0" }
+fabric-placeholder = { module = "eu.pb4:placeholder-api", version = "3.3.0+26.4" }
+fabric-permissions = { module = "me.lucko:fabric-permissions-api", version = "0.7.2" }
 
 # Bukkit
 grief-prevention = { module = "com.github.TechFortress:GriefPrevention", version = "16.18.8" }

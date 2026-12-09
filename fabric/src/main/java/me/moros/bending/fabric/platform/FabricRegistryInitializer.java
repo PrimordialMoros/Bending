@@ -34,7 +34,6 @@ import me.moros.bending.api.platform.particle.Particle;
 import me.moros.bending.api.platform.potion.PotionEffect;
 import me.moros.bending.api.platform.potion.PotionEffectTag;
 import me.moros.bending.api.platform.sound.Sound;
-import me.moros.bending.api.platform.sound.SoundGroup;
 import me.moros.bending.api.registry.Registry;
 import me.moros.bending.api.registry.Tag;
 import me.moros.bending.api.registry.TagBuilder;
@@ -45,10 +44,8 @@ import net.kyori.adventure.key.Key;
 import net.kyori.adventure.key.Keyed;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.FallingBlock;
-import net.minecraft.world.level.block.SoundType;
 
 final class FabricRegistryInitializer implements RegistryInitializer {
   @Override
@@ -141,19 +138,6 @@ final class FabricRegistryInitializer implements RegistryInitializer {
       .hasGravity(data.getBlock() instanceof FallingBlock)
       .isCollidable(((BlockBehaviourAccess) block).bending$hasCollision())
       .hardness(block.defaultDestroyTime())
-      .soundGroup(mapSoundGroup(data.getSoundType())).build();
-  }
-
-  private SoundGroup mapSoundGroup(SoundType type) {
-    return new SoundGroup(mapSound(type.getBreakSound()),
-      mapSound(type.getStepSound()),
-      mapSound(type.getPlaceSound()),
-      mapSound(type.getHitSound()),
-      mapSound(type.getFallSound())
-    );
-  }
-
-  private Sound mapSound(SoundEvent sound) {
-    return Sound.registry().getOrThrow(sound.location());
+      .build();
   }
 }

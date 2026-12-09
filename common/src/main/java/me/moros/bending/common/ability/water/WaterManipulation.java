@@ -215,7 +215,7 @@ public class WaterManipulation extends AbilityInstance {
         effect.play(user.world(), location);
       }
       if (isIce) {
-        Particle.ITEM_SNOWBALL.builder(location).count(8).offset(0.4).spawn(user.world());
+        Particle.FREEZING.builder(location).count(8).offset(0.4).spawn(user.world());
       } else {
         Block trail1 = previousBlock();
         if (trail1 != null) {

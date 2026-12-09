@@ -34,9 +34,11 @@ import me.moros.bending.api.platform.item.ItemSnapshot;
 import me.moros.bending.api.platform.potion.Potion;
 import me.moros.bending.api.platform.potion.PotionEffect;
 import me.moros.bending.api.platform.potion.PotionEffectTag;
+import me.moros.bending.api.platform.sound.SoundGroup;
 import me.moros.bending.api.platform.world.World;
 import me.moros.bending.api.user.User;
 import me.moros.bending.fabric.platform.block.FabricBlockState;
+import me.moros.bending.fabric.platform.block.FabricSoundGroup;
 import me.moros.bending.fabric.platform.entity.FabricEntity;
 import me.moros.bending.fabric.platform.entity.FabricLivingEntity;
 import me.moros.bending.fabric.platform.entity.FabricPlayer;
@@ -60,6 +62,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 
 public final class PlatformAdapter {
   private PlatformAdapter() {
@@ -214,5 +217,9 @@ public final class PlatformAdapter {
       case SUMMED_MULTIPLICATIVE -> Operation.ADD_MULTIPLIED_BASE;
       case MULTIPLICATIVE -> Operation.ADD_MULTIPLIED_TOTAL;
     };
+  }
+
+  public static SoundGroup fromFabricBlockSoundSet(BlockSoundSet blockSoundSet) {
+    return new FabricSoundGroup(blockSoundSet);
   }
 }

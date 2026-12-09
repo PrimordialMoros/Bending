@@ -34,7 +34,7 @@ import net.fabricmc.fabric.api.permission.v1.PermissionContext;
 import net.fabricmc.fabric.api.permission.v1.PermissionEvents;
 import net.fabricmc.fabric.api.permission.v1.PermissionNode;
 import net.kyori.adventure.util.TriState;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.resources.Identifier;
 
 public class FabricPermissionInitializer extends PermissionInitializer {
@@ -48,7 +48,7 @@ public class FabricPermissionInitializer extends PermissionInitializer {
     PermissionEvents.ON_REQUEST.addPhaseOrdering(Event.DEFAULT_PHASE, fallback);
   }
 
-  private net.fabricmc.fabric.api.util.TriState onPermissionCheckOld(SharedSuggestionProvider source, String permission) {
+  private net.fabricmc.fabric.api.util.TriState onPermissionCheckOld(CommandSourceStack source, String permission) {
     return convert(defaultPermissions.getOrDefault(permission, TriState.NOT_SET));
   }
 

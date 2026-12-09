@@ -84,7 +84,7 @@ public class FragileStructure implements Iterable<Block> {
     TempBlock.air().build(block);
     type.asParticle(block.center()).count(2).offset(0.3).spawn(block.world());
     if (ThreadLocalRandom.current().nextInt(3) == 0) {
-      type.soundGroup().breakSound().asEffect(2, 1).play(block);
+      block.soundGroup().breakSound().ifPresent(s -> s.asEffect(2, 1).play(block));
     }
     if (fallingBlocks) {
       Vector3d dir = ray.position().add(ray.direction().normalize().multiply(8)).subtract(block.center());

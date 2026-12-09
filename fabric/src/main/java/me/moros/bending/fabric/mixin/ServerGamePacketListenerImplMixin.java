@@ -34,6 +34,7 @@ import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -106,14 +107,13 @@ public abstract class ServerGamePacketListenerImplMixin {
   )
   private void bending$onAbsSnapTo(ServerPlayer player, double targetX, double targetY, double targetZ, float targetYRot, float targetXRot, Operation<Void> original,
                                    @Local(argsOnly = true, name = "isOnGround") boolean isOnGround,
-                                   @Local(name = "startX") double startX, @Local(name = "startY") double startY, @Local(name = "startZ") double startZ,
-                                   @Cancellable CallbackInfo ci) {
+                                   @Local(name = "start") Vec3 start, @Cancellable CallbackInfo ci) {
     if (!ci.isCancelled()) {
-      var from = Vector3d.of(startX, startY, startZ);
+      var from = Vector3d.of(start.x(), start.y(), start.z());
       var to = Vector3d.of(targetX, targetY, targetZ);
       if (!ServerEntityEvents.ENTITY_MOVE.invoker().onMove(player, from, to)) {
-        this.teleport(startX, startY, startZ, targetYRot, targetXRot);
-        this.player.doCheckFallDamage(this.player.getX() - startX, this.player.getY() - startY, this.player.getZ() - startZ, isOnGround);
+        this.teleport(start.x(), start.y(), start.z(), targetYRot, targetXRot);
+        this.player.updateFallDistanceAndCheckFallDamageForClientControlledEntity(this.player.position().subtract(start), isOnGround);
         this.player.removeLatestMovementRecording();
         ci.cancel();
         return;

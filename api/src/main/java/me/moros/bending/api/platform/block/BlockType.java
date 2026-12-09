@@ -23,7 +23,6 @@ import java.util.Optional;
 
 import me.moros.bending.api.platform.item.Item;
 import me.moros.bending.api.platform.particle.ParticleBuilder;
-import me.moros.bending.api.platform.sound.SoundGroup;
 import me.moros.bending.api.registry.Registry;
 import me.moros.math.Position;
 import net.kyori.adventure.key.Key;
@@ -36,8 +35,6 @@ public sealed interface BlockType extends BlockProperties, BlockTypes permits Bl
   default String name() {
     return key().value();
   }
-
-  SoundGroup soundGroup();
 
   BlockState defaultState();
 

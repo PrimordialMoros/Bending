@@ -36,7 +36,6 @@ import me.moros.bending.api.platform.particle.Particle;
 import me.moros.bending.api.platform.potion.PotionEffect;
 import me.moros.bending.api.platform.potion.PotionEffectTag;
 import me.moros.bending.api.platform.sound.Sound;
-import me.moros.bending.api.platform.sound.SoundGroup;
 import me.moros.bending.api.registry.Registry;
 import me.moros.bending.api.registry.TagBuilder;
 import me.moros.bending.common.util.RegistryInitializer;
@@ -135,19 +134,6 @@ public final class BukkitRegistryInitializer implements RegistryInitializer {
       .hasGravity(mat.hasGravity())
       .isCollidable(mat.isCollidable())
       .hardness(mat.getHardness())
-      .soundGroup(mapSoundGroup(data.getSoundGroup())).build();
-  }
-
-  private SoundGroup mapSoundGroup(org.bukkit.SoundGroup group) {
-    return new SoundGroup(mapSound(group.getBreakSound()),
-      mapSound(group.getStepSound()),
-      mapSound(group.getPlaceSound()),
-      mapSound(group.getHitSound()),
-      mapSound(group.getFallSound())
-    );
-  }
-
-  private Sound mapSound(org.bukkit.Sound sound) {
-    return Sound.registry().getOrThrow(org.bukkit.Registry.SOUNDS.getKeyOrThrow(sound));
+      .build();
   }
 }

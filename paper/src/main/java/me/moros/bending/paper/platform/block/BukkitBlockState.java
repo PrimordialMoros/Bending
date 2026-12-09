@@ -22,6 +22,8 @@ package me.moros.bending.paper.platform.block;
 import me.moros.bending.api.platform.block.BlockState;
 import me.moros.bending.api.platform.block.BlockType;
 import me.moros.bending.api.platform.property.Property;
+import me.moros.bending.api.platform.sound.SoundGroup;
+import me.moros.bending.api.platform.world.World;
 import me.moros.bending.paper.platform.PlatformAdapter;
 import org.bukkit.block.data.BlockData;
 import org.jspecify.annotations.Nullable;
@@ -46,6 +48,11 @@ public class BukkitBlockState implements BlockState {
   @Override
   public BlockType type() {
     return type;
+  }
+
+  @Override
+  public SoundGroup soundGroup(World world) {
+    return PlatformAdapter.fromBukkitBlockSoundSet(handle().getSoundGroup());
   }
 
   @Override

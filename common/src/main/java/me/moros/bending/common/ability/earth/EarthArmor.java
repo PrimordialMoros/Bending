@@ -175,7 +175,8 @@ public class EarthArmor extends AbilityInstance {
       center = user.eyeLocation();
     }
     user.removePotion(PotionEffect.RESISTANCE);
-    data.type().soundGroup().breakSound().asEffect(2, 1).play(user.world(), center);
+    data.soundGroup(user.world()).breakSound()
+      .ifPresent(s -> s.asEffect(2, 1).play(user.world(), center));
     data.asParticle(center).count(8).offset(0.5).spawn(user.world());
   }
 

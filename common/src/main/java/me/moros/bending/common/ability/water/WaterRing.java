@@ -336,7 +336,7 @@ public class WaterRing extends AbilityInstance {
 
     @Override
     public void render(Vector3d location) {
-      Particle.ITEM_SNOWBALL.builder(location).count(3).offset(0.25).spawn(user.world());
+      Particle.FREEZING.builder(location).count(3).offset(0.25).spawn(user.world());
     }
 
     @Override

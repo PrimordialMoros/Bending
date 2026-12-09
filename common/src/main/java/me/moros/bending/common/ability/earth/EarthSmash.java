@@ -235,7 +235,7 @@ public class EarthSmash extends AbilityInstance {
         shards.put(projectile, ShardType.from(blockData.type()));
         blockData.asParticle(block.center()).count(4).offset(0.5).spawn(block.world());
         if (ThreadLocalRandom.current().nextBoolean()) {
-          blockData.type().soundGroup().breakSound().asEffect().play(block);
+          block.soundGroup().breakSound().ifPresent(s -> s.asEffect().play(block));
         }
       }
       boulder.clearData();

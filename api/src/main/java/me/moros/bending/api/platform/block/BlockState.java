@@ -24,6 +24,8 @@ import me.moros.bending.api.platform.particle.ParticleBuilder;
 import me.moros.bending.api.platform.particle.ParticleOptions;
 import me.moros.bending.api.platform.property.Property;
 import me.moros.bending.api.platform.property.PropertyHolder;
+import me.moros.bending.api.platform.sound.SoundGroup;
+import me.moros.bending.api.platform.world.World;
 import me.moros.math.Position;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.key.Keyed;
@@ -35,6 +37,8 @@ public interface BlockState extends Keyed, PropertyHolder {
   }
 
   BlockType type();
+
+  SoundGroup soundGroup(World world);
 
   boolean matches(BlockState other);
 

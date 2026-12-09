@@ -22,6 +22,7 @@ package me.moros.bending.api.platform.block;
 import java.util.Optional;
 
 import me.moros.bending.api.collision.geometry.AABB;
+import me.moros.bending.api.platform.sound.SoundGroup;
 import me.moros.bending.api.platform.world.World;
 import me.moros.bending.api.util.data.DataHolder;
 import me.moros.bending.api.util.data.DataKey;
@@ -63,6 +64,10 @@ public record Block(World world, int blockX, int blockY, int blockZ) implements 
 
   public AABB bounds() {
     return world().blockBounds(this);
+  }
+
+  public SoundGroup soundGroup() {
+    return type().defaultState().soundGroup(world());
   }
 
   @Override

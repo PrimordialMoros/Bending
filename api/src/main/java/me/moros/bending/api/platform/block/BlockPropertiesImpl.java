@@ -18,16 +18,13 @@
  */
 
 package me.moros.bending.api.platform.block;
-
-import me.moros.bending.api.platform.sound.SoundGroup;
 import net.kyori.adventure.key.Key;
 
 record BlockPropertiesImpl(Key key, String translationKey, boolean isAir, boolean isSolid, boolean isLiquid,
-                           boolean isFlammable, boolean hasGravity, boolean isCollidable, double hardness,
-                           SoundGroup soundGroup) implements BlockProperties {
+                           boolean isFlammable, boolean hasGravity, boolean isCollidable, double hardness
+) implements BlockProperties {
   BlockPropertiesImpl(Builder builder) {
     this(builder.key, builder.translationKey, builder.isAir, builder.isSolid, builder.isLiquid,
-      builder.isFlammable, builder.hasGravity, builder.isCollidable, builder.hardness,
-      builder.soundGroup);
+      builder.isFlammable, builder.hasGravity, builder.isCollidable, builder.hardness);
   }
 }

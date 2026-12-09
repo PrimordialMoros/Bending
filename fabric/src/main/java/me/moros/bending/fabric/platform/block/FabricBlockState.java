@@ -22,6 +22,8 @@ package me.moros.bending.fabric.platform.block;
 import me.moros.bending.api.platform.block.BlockState;
 import me.moros.bending.api.platform.block.BlockType;
 import me.moros.bending.api.platform.property.Property;
+import me.moros.bending.api.platform.sound.SoundGroup;
+import me.moros.bending.api.platform.world.World;
 import me.moros.bending.fabric.platform.PlatformAdapter;
 import org.jspecify.annotations.Nullable;
 
@@ -29,6 +31,11 @@ public record FabricBlockState(net.minecraft.world.level.block.state.BlockState 
                                BlockType type) implements BlockState {
   public FabricBlockState(net.minecraft.world.level.block.state.BlockState handle) {
     this(handle, PlatformAdapter.fromFabricBlock(handle.getBlock()));
+  }
+
+  @Override
+  public SoundGroup soundGroup(World world) {
+    return PlatformAdapter.fromFabricBlockSoundSet(handle().getSounds(PlatformAdapter.toFabricWorld(world)));
   }
 
   @Override

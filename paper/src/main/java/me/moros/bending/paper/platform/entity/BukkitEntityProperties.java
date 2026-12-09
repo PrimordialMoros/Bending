@@ -74,7 +74,7 @@ final class BukkitEntityProperties {
         .get(Entity::hasGravity)
         .set(Entity::setGravity))
       .create(EntityProperties.INVULNERABLE, Entity.class, b -> b
-        .get(Entity::isInvulnerable)
+        .get(Entity::isMarkedInvulnerable)
         .set(Entity::setInvulnerable))
       .create(EntityProperties.IN_WATER, Entity.class, b -> b
         .get(Entity::isInWater))

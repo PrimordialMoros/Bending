@@ -19,5 +19,16 @@
 
 package me.moros.bending.api.platform.sound;
 
-public record SoundGroup(Sound breakSound, Sound stepSound, Sound placeSound, Sound hitSound, Sound fallSound) {
+import java.util.Optional;
+
+public interface SoundGroup {
+  Optional<Sound> breakSound();
+
+  Optional<Sound> stepSound();
+
+  Optional<Sound> placeSound();
+
+  Optional<Sound> hitSound();
+
+  Optional<Sound> fallSound();
 }
