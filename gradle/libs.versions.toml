@@ -3,7 +3,7 @@ storage = "4.0.0"
 math = "4.0.0"
 tasker = "2.1.0"
 adventure = "5.2.0"
-adventure-fabric = "7.2.0"
+adventure-fabric = "7.3.0"
 configurate = "4.2.0"
 cloud = "2.1.0"
 cloud-minecraft = "2.0.1"
@@ -14,10 +14,10 @@ sponge-common = "1.21.10-17.0.1-SNAPSHOT"
 paper-api = "26.4.build.+"
 minecraft = "26.4"
 fabric-loom = "1.19.7"
-fabric-api = "0.169.2+26.4"
+fabric-api = "0.169.3+26.4"
 fabric-loader = "0.20.1"
 shadow = "9.6.1"
-flyway = "13.12.1"
+flyway = "13.14.0"
 junit = "6.1.3"
 jspecify = "1.0.0"
 moddevgradle = "2.0.150"
@@ -72,8 +72,8 @@ cloud-sponge = { module = "org.incendo:cloud-sponge", version.ref = "cloud-minec
 # Databases
 mysql = { module = "com.mysql:mysql-connector-j", version = "26.10.0" }
 mariadb = { module = "org.mariadb.jdbc:mariadb-java-client", version = "4.0.0" }
-postgresql = { module = "org.postgresql:postgresql", version = "42.7.14" }
-h2 = { module = "com.h2database:h2", version = "2.5.250" }
+postgresql = { module = "org.postgresql:postgresql", version = "42.7.15" }
+h2 = { module = "com.h2database:h2", version = "2.5.252" }
 hsql = { module = "org.hsqldb:hsqldb", version = "2.7.4" }
 
 # Fabric
