@@ -56,7 +56,7 @@ public final class EarthMaterials {
         BlockType.COBBLESTONE_STAIRS, BlockType.MOSSY_COBBLESTONE_STAIRS, BlockType.STONE_BRICK_STAIRS,
         BlockType.CRIMSON_NYLIUM, BlockType.WARPED_NYLIUM, BlockType.SMOOTH_BASALT,
         BlockType.CALCITE, BlockType.AMETHYST_BLOCK, BlockType.QUARTZ_BLOCK,
-        BlockType.POLISHED_GRANITE, BlockType.POLISHED_DIORITE, BlockType.POLISHED_ANDESITE)
+        BlockType.POLISHED_GRANITE, BlockType.POLISHED_DIORITE, BlockType.POLISHED_ANDESITE, BlockType.POLISHED_CALCITE)
       .add(BlockType.CINNABAR, BlockType.SULFUR, BlockType.POTENT_SULFUR)
       .buildAndRegister();
 

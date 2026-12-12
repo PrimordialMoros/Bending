@@ -50,11 +50,13 @@ public final class WaterMaterials {
     BlockTag.builder(ICE_BENDABLE.key())
       .add(BlockTag.reference(KeyUtil.simple("extra_ice_sources")))
       .add(BlockTag.ICE)
+      .add(BlockType.ICE_CRYSTAL, BlockType.ICICLE)
       .buildAndRegister();
 
     BlockTag.builder(SNOW_BENDABLE.key())
       .add(BlockTag.reference(KeyUtil.simple("extra_snow_sources")))
-      .add(BlockType.SNOW, BlockType.SNOW_BLOCK)
+      .add(BlockTag.SNOW)
+      .add(BlockType.SNOW_BRICKS)
       .buildAndRegister();
 
     BlockTag.builder(FULL_SOURCES.key())
