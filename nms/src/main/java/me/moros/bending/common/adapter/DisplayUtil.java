@@ -54,7 +54,7 @@ final class DisplayUtil {
         builder.setRaw(EntityMeta.LINE_WIDTH, display.lineWidth());
         builder.setRaw(EntityMeta.BACKGROUND_COLOR, display.backgroundColor());
         builder.setRaw(EntityMeta.OPACITY, display.opacity());
-        builder.setRaw(EntityMeta.TEXT_FLAGS, DisplayUtil.packTextDisplayFlagsIntoByte(display.textFlags()));
+        builder.setRaw(EntityMeta.TEXT_FLAGS, packTextDisplayFlagsIntoByte(display.textFlags()));
         yield EntityTypes.TEXT_DISPLAY;
       }
     };

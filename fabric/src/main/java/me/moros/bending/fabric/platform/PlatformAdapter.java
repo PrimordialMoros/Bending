@@ -130,7 +130,7 @@ public final class PlatformAdapter {
     if (entity instanceof ServerPlayer player) {
       return fromFabricEntity(player);
     } else if (entity instanceof LivingEntity living) {
-      return PlatformAdapter.fromFabricEntity(living);
+      return fromFabricEntity(living);
     } else {
       return new FabricEntity(entity);
     }

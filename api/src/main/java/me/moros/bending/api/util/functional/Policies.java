@@ -84,8 +84,8 @@ public final class Policies {
    */
   public static Builder builder() {
     return new Builder()
-      .add(Policies.DEAD)
-      .add(Policies.INVALID);
+      .add(DEAD)
+      .add(INVALID);
   }
 
   /**
