@@ -23,15 +23,15 @@ import me.moros.bending.fabric.event.ServerBlockEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.FrostedIceBlock;
+import net.minecraft.world.level.block.CrackingIceBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(FrostedIceBlock.class)
-public abstract class FrostedIceBlockMixin {
+@Mixin(CrackingIceBlock.class)
+public abstract class CrackingIceBlockMixin {
   @Inject(method = "slightlyMelt", at = @At("HEAD"), cancellable = true)
   private void bending$onSlightlyMelt(BlockState state, Level level, BlockPos pos, CallbackInfoReturnable<Boolean> ci) {
     if (!level.isClientSide() && !ServerBlockEvents.CHANGE.invoker().onChange((ServerLevel) level, pos)) {
