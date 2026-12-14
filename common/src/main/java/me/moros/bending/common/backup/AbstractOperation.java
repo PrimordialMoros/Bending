@@ -70,6 +70,6 @@ abstract sealed class AbstractOperation implements Operation permits ExportOpera
   protected abstract void logProgress(int current, int total);
 
   protected final Task createProgressCheckingTask(LongAdder progress, int size) {
-    return Tasker.async().repeat(() -> logProgress(progress.intValue(), size), 5, TimeUnit.SECONDS);
+    return Tasker.async().repeat(() -> logProgress(progress.intValue(), size), 3, 5, TimeUnit.SECONDS);
   }
 }
